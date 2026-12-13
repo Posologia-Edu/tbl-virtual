@@ -15,7 +15,6 @@ type Provider = {
 };
 
 const PROVIDERS: Provider[] = [
-  { id: 'groq', label: 'Groq', placeholder: 'gsk_...', docsUrl: 'https://console.groq.com/keys' },
   { id: 'openai', label: 'OpenAI', placeholder: 'sk-...', docsUrl: 'https://platform.openai.com/api-keys' },
   { id: 'anthropic', label: 'Anthropic', placeholder: 'sk-ant-...', docsUrl: 'https://console.anthropic.com/settings/keys' },
   { id: 'openrouter', label: 'OpenRouter', placeholder: 'sk-or-...', docsUrl: 'https://openrouter.ai/keys' },
@@ -110,7 +109,7 @@ export default function AdminApiKeys() {
           Configure as API Keys das suas LLMs favoritas. Elas serão usadas na geração de questionários com IA.
         </p>
         <p className="text-sm text-muted-foreground/70 mt-1">
-          Se nenhuma chave estiver configurada, o sistema usará o modelo padrão da plataforma. Se a chamada com sua chave falhar, o sistema fará fallback automático.
+          Se nenhuma chave estiver configurada, o sistema usará o modelo padrão da plataforma. Ordem de uso: Anthropic (primária) → Google AI (secundária) → demais chaves (OpenAI, OpenRouter). Se a chamada falhar, o sistema passa para a próxima automaticamente.
         </p>
       </div>
 

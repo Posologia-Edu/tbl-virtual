@@ -22,7 +22,7 @@ interface SuggestResponse {
 // Anthropic uses a different tool-calling schema (input_schema, tool_use
 // content blocks) than the OpenAI-compatible providers below, so it's
 // excluded from this tool-call-based flow.
-const PROVIDER_ORDER = ["google", "openai", "groq", "openrouter"];
+const PROVIDER_ORDER = ["google", "openai", "openrouter"];
 
 const TOOLS_PAYLOAD = [
   {
@@ -77,7 +77,7 @@ ANTES de sugerir qualquer coisa, você DEVE entender profundamente o que este si
 - Vinculação de alunos a turmas
 - Criação de questionários (quizzes) com questões de múltipla escolha
 - Banco de questões reutilizável entre salas
-- Geração de questionários por IA (Gemini/OpenAI/Groq)
+- Geração de questionários por IA (Claude/Gemini/OpenAI)
 - Questionários compartilháveis entre professores
 
 ### Avaliação e Notas

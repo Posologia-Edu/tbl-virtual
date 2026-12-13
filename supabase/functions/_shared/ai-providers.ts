@@ -21,10 +21,6 @@ interface ProviderConfig {
 }
 
 export const PROVIDER_CONFIGS: Record<string, ProviderConfig> = {
-  groq: {
-    url: "https://api.groq.com/openai/v1/chat/completions",
-    model: "llama-3.3-70b-versatile",
-  },
   openai: {
     url: "https://api.openai.com/v1/chat/completions",
     model: "gpt-4o-mini",
@@ -44,7 +40,7 @@ export const PROVIDER_CONFIGS: Record<string, ProviderConfig> = {
   },
 };
 
-export const DEFAULT_PROVIDER_ORDER = ["google", "openai", "groq", "openrouter", "anthropic"];
+export const DEFAULT_PROVIDER_ORDER = ["anthropic", "google", "openai", "openrouter"];
 
 export async function fetchWithTimeout(input: string, init: RequestInit, timeoutMs: number): Promise<Response> {
   const controller = new AbortController();

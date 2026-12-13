@@ -458,7 +458,7 @@ ${instruction}`,
           for (const providerName of DEFAULT_PROVIDER_ORDER) {
             const keyRow = apiKeys.find((k: any) => k.provider === providerName);
             if (!keyRow) continue;
-            if (!allText && (providerName === "groq" || providerName === "anthropic")) continue;
+            if (!allText && providerName === "anthropic") continue;
             reviewed = await tryExternalProvider(providerName, keyRow.api_key, reviewMessages, {
               jsonMode: true, timeoutMs: Math.min(70000, Math.max(15000, leftMs() - 15000)),
             });
@@ -533,7 +533,7 @@ ${instruction}`,
           const keyRow = apiKeys.find((k: any) => k.provider === providerName);
           if (!keyRow) continue;
 
-          if (!allText && (providerName === "groq" || providerName === "anthropic")) continue;
+          if (!allText && providerName === "anthropic") continue;
 
           // The main (thinking) model gets at most PRIMARY_MAX_MS, so a slow answer
           // still leaves time for the fast fallback below.
