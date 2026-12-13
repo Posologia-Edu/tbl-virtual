@@ -125,6 +125,9 @@ ${knowledgeBlock}`;
         aiResult = await tryLovableAI(messages);
       } catch (e: any) {
         const errorMessage = getErrorMessage(e);
+        if (errorMessage === "NO_PROVIDER_AVAILABLE") {
+          return respond({ error: "Nenhum provedor de IA respondeu. Verifique as chaves em API Keys (cota, crédito ou chave inválida) e tente novamente." }, 503);
+        }
         if (errorMessage === "RATE_LIMIT") {
           return respond({ error: "Limite de requisições excedido. Tente novamente em alguns instantes." }, 429);
         }

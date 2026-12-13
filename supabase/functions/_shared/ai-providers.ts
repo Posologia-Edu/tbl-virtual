@@ -1,9 +1,6 @@
 // Shared AI provider orchestration for edge functions that call an LLM.
-// Tries the user's configured external API keys (ai_api_keys table) first,
-// in a preferred order, and only falls back to the Lovable AI gateway
-// (LOVABLE_API_KEY) as the platform's default model when no external key is
-// configured or all of them fail — matching the behavior described to users
-// on the "API Keys externas" settings page.
+// Tries the configured external API keys (ai_api_keys table) in a preferred
+// order. There is no platform fallback: if every key fails, the call fails.
 
 export interface AIResult {
   content: string;
@@ -154,48 +151,14 @@ export async function tryExternalProvider(
   }
 }
 
+// The Lovable AI gateway is intentionally disabled: only the teacher's own
+// external keys (ai_api_keys) may be used. Kept as a stub so callers fail with
+// a clear, recognizable error instead of silently using the platform model.
 export async function tryLovableAI(
-  messages: any[],
-  options: ChatOptions & { model?: string } = {},
+  _messages: any[],
+  _options: ChatOptions & { model?: string } = {},
 ): Promise<AIResult> {
-  const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
-  if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
-
-  const model = options.model ?? Deno.env.get("AI_MODEL_LOVABLE") ?? "google/gemini-3.1-pro-preview";
-  console.log("[AI] Using Lovable AI (platform default fallback)");
-
-  const body: any = { model, messages };
-  if (options.jsonMode) body.response_format = { type: "json_object" };
-  if (options.tools) {
-    body.tools = options.tools;
-    if (options.toolChoice) body.tool_choice = options.toolChoice;
-  }
-
-  const response = await fetchWithTimeout("https://ai.gateway.lovable.dev/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${LOVABLE_API_KEY}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(body),
-  }, options.timeoutMs ?? 25000);
-
-  if (!response.ok) {
-    const t = await response.text();
-    if (response.status === 429) throw new Error("RATE_LIMIT");
-    if (response.status === 402) throw new Error("PAYMENT_REQUIRED");
-    if (t.includes("context length") || t.includes("too many tokens")) throw new Error("CONTEXT_TOO_LARGE");
-    throw new Error(`Lovable AI error ${response.status}: ${t}`);
-  }
-
-  const data = await response.json();
-  const msg = data.choices?.[0]?.message;
-  const content = msg?.content || "";
-  const toolArguments = msg?.tool_calls?.[0]?.function?.arguments;
-  const tokensInput = data.usage?.prompt_tokens ?? 0;
-  const tokensOutput = data.usage?.completion_tokens ?? 0;
-
-  return { content, provider: "lovable", model, tokensInput, tokensOutput, toolArguments };
+  throw new Error("NO_PROVIDER_AVAILABLE");
 }
 
 export async function getConfiguredApiKeys(supabaseClient: any): Promise<{ provider: string; api_key: string }[]> {

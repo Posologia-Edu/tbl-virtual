@@ -568,6 +568,11 @@ ${instruction}`,
         aiResult = await tryLovableAI(messages, { jsonMode: true, model: FAST_LOVABLE_MODEL, timeoutMs: Math.max(20000, AI_BUDGET_MS - (Date.now() - startedAt)) });
       } catch (e: any) {
         const errorMessage = getErrorMessage(e);
+        if (errorMessage === "NO_PROVIDER_AVAILABLE") {
+          return new Response(JSON.stringify({ error: "Nenhum provedor de IA respondeu. Verifique as chaves em API Keys (cota, crédito ou chave inválida) e tente novamente." }), {
+            status: 503, headers: { ...corsHeaders, "Content-Type": "application/json" },
+          });
+        }
         if (errorMessage === "RATE_LIMIT") {
           return new Response(JSON.stringify({ error: "Limite de requisições excedido. Tente novamente em alguns instantes." }), {
             status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" },

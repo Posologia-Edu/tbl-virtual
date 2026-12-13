@@ -109,7 +109,7 @@ export default function AdminApiKeys() {
           Configure as API Keys das suas LLMs favoritas. Elas serão usadas na geração de questionários com IA.
         </p>
         <p className="text-sm text-muted-foreground/70 mt-1">
-          Se nenhuma chave estiver configurada, o sistema usará o modelo padrão da plataforma. Ordem de uso: Anthropic (primária) → Google AI (secundária) → demais chaves (OpenAI, OpenRouter). Se a chamada falhar, o sistema passa para a próxima automaticamente.
+          É necessário ter ao menos uma chave configurada: não há modelo padrão da plataforma como reserva. Ordem de uso: Anthropic (primária) → Google AI (secundária) → demais chaves (OpenAI, OpenRouter). Se a chamada falhar, o sistema passa para a próxima automaticamente.
         </p>
       </div>
 

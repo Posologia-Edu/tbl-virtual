@@ -267,6 +267,9 @@ serve(async (req) => {
         suggestions = parsed;
         providerUsed = "lovable";
       } catch (e: any) {
+        if (e.message === "NO_PROVIDER_AVAILABLE") {
+          return respond({ ok: false, error: "Nenhum provedor de IA respondeu. Verifique as chaves em API Keys (cota, crédito ou chave inválida) e tente novamente.", code: "NO_PROVIDER" });
+        }
         if (e.message === "RATE_LIMIT") {
           return respond({ ok: false, error: "Limite de requisições excedido. Tente novamente em alguns segundos.", code: "RATE_LIMITED" });
         }

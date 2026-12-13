@@ -145,8 +145,9 @@ Use linguagem clara, objetiva e técnica. Retorne APENAS um JSON válido no form
       try {
         aiResult = await tryLovableAI(messages, { jsonMode: true });
       } catch (e: any) {
-        return new Response(JSON.stringify({ error: "AI error", detail: e?.message || String(e) }), {
-          status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        const noProvider = e?.message === "NO_PROVIDER_AVAILABLE";
+        return new Response(JSON.stringify({ error: noProvider ? "Nenhum provedor de IA respondeu. Verifique as chaves em API Keys (cota, crédito ou chave inválida) e tente novamente." : "AI error", detail: e?.message || String(e) }), {
+          status: noProvider ? 503 : 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
     }
