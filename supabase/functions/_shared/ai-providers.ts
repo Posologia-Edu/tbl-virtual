@@ -87,7 +87,10 @@ export async function tryExternalProvider(
     if (isAnthropic) {
       body = {
         model: options.model ?? config.model,
-        max_tokens: 8192,
+        // Reasoning counts against max_tokens; with 8192 the model spent it all thinking
+        // (stop_reason=max_tokens, no text). Leave room and keep effort moderate.
+        max_tokens: 16000,
+        output_config: { effort: Deno.env.get("AI_EFFORT_ANTHROPIC") ?? "medium" },
         system: messages.find((m: any) => m.role === "system")?.content || "",
         messages: messages.filter((m: any) => m.role !== "system"),
       };
