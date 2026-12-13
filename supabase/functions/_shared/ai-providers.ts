@@ -124,7 +124,14 @@ export async function tryExternalProvider(
     let tokensOutput = 0;
 
     if (isAnthropic) {
-      content = data.content?.[0]?.text || null;
+      // The reply may start with non-text blocks (e.g. thinking), so join every text block.
+      content = (data.content ?? [])
+        .filter((b: any) => b?.type === "text" && b.text)
+        .map((b: any) => b.text)
+        .join("") || null;
+      if (!content) {
+        console.error(`[AI] anthropic returned no text (stop_reason=${data.stop_reason}, blocks=${(data.content ?? []).map((b: any) => b?.type).join(",")})`);
+      }
       tokensInput = data.usage?.input_tokens ?? 0;
       tokensOutput = data.usage?.output_tokens ?? 0;
     } else {
@@ -135,7 +142,10 @@ export async function tryExternalProvider(
       tokensOutput = data.usage?.completion_tokens ?? 0;
     }
 
-    if (!content && !toolArguments) return null;
+    if (!content && !toolArguments) {
+      if (!isAnthropic) console.error(`[AI] ${provider} returned an empty response`);
+      return null;
+    }
 
     return { content: content || "", provider, model: options.model ?? config.model, tokensInput, tokensOutput, toolArguments };
   } catch (e) {
