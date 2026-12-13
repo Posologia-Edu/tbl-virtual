@@ -33,6 +33,7 @@ const TOKEN_COSTS: Record<string, { input: number; output: number }> = {
   "gpt-4o-mini": { input: 0.15, output: 0.60 },
   "llama-3.3-70b-versatile": { input: 0.59, output: 0.79 },
   "claude-sonnet-4-20250514": { input: 3.0, output: 15.0 },
+  "claude-sonnet-5-5": { input: 3.0, output: 15.0 }, // estimate; adjust to current pricing
   "gemini-2.5-flash": { input: 0.15, output: 0.60 },
   "gemini-3.1-pro-preview": { input: 2.0, output: 12.0 },
   "gemini-3-flash-preview": { input: 0.5, output: 3.0 },

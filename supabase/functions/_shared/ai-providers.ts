@@ -27,7 +27,7 @@ export const PROVIDER_CONFIGS: Record<string, ProviderConfig> = {
   },
   anthropic: {
     url: "https://api.anthropic.com/v1/messages",
-    model: "claude-sonnet-4-20250514",
+    model: Deno.env.get("AI_MODEL_ANTHROPIC") ?? "claude-sonnet-5-5",
     isAnthropic: true,
   },
   openrouter: {
