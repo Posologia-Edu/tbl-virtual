@@ -6,7 +6,7 @@ import {
   Users, Share2, Trophy, BookOpen, Repeat, Target, MessageCircleQuestion, Gauge, Layers,
 } from 'lucide-react';
 import { TblCrowdHero } from '@/components/ui/tbl-crowd-hero';
-import { PeepsCrew } from '@/components/landing/PeepsCrew';
+import { FollowCrowd } from '@/components/landing/FollowCrowd';
 import { IratDemo, TratDemo, AppDemo } from '@/components/landing/PhaseDemo';
 import AuthDialog from '@/components/AuthDialog';
 import AccessibilityMenu from '@/components/AccessibilityMenu';
@@ -176,6 +176,7 @@ export default function LandingPage() {
 
   return (
     <div className="lp">
+      <FollowCrowd />
       {/* ---------- nav ---------- */}
       <header className="lp-nav">
         <div className="in">
@@ -213,7 +214,6 @@ export default function LandingPage() {
 
         {/* ---------- método ---------- */}
         <section id="metodo" className="lp-sec lp-soft">
-          <PeepsCrew count={8} seed={1} />
           <div className="lp-wrap">
             <Head kick="O método TBL" sub="Team-Based Learning inverte a lógica da aula: o conteúdo é estudado antes, e o tempo em sala serve para conferir o entendimento e aplicá-lo em equipe.">
               Estude antes. <em>Aprenda junto.</em> Aplique na prática.
@@ -247,7 +247,6 @@ export default function LandingPage() {
 
         {/* ---------- fases ---------- */}
         <section id="fases" className="lp-sec">
-          <PeepsCrew count={6} seed={2} />
           <div className="lp-blob" style={{ width: 520, height: 520, left: '-8%', top: '20%', background: '#c6e4f1' }} />
           <div className="lp-wrap">
             <Head kick="As 3 fases, na plataforma" sub="Experimente: clique nas alternativas da simulação. É assim que seus alunos vão responder, só que ao vivo e no celular.">
@@ -277,7 +276,6 @@ export default function LandingPage() {
 
         {/* ---------- recursos ---------- */}
         <section id="recursos" className="lp-sec lp-soft">
-          <PeepsCrew count={5} seed={3} />
           <div className="lp-wrap">
             <Head kick="Recursos" sub="Tudo que o professor faria à mão, da criação das questões ao fechamento das notas, resolvido em um só lugar.">
               Menos planilha, <em>mais aula.</em>
@@ -332,7 +330,6 @@ export default function LandingPage() {
 
         {/* ---------- como usar ---------- */}
         <section id="como-usar" className="lp-sec">
-          <PeepsCrew count={4} seed={4} />
           <div className="lp-wrap">
             <Head kick="Como usar" sub="Do primeiro acesso ao relatório final, o caminho é curto para quem ensina e mais curto ainda para quem aprende.">
               Sua primeira aula de TBL em <em>quatro passos.</em>
@@ -363,7 +360,6 @@ export default function LandingPage() {
 
         {/* ---------- faq ---------- */}
         <section id="duvidas" className="lp-sec lp-soft">
-          <PeepsCrew count={3} seed={5} />
           <div className="lp-wrap">
             <Head kick="Dúvidas frequentes">Antes de <em>começar.</em></Head>
             <Reveal>
@@ -380,8 +376,7 @@ export default function LandingPage() {
         </section>
 
         {/* ---------- cta ---------- */}
-        <section style={{ paddingTop: 170, position: 'relative' }}>
-          <div style={{ position: 'absolute', left: 0, right: 0, top: 170, height: 0 }}><PeepsCrew count={2} seed={6} /></div>
+        <section style={{ paddingTop: 96 }}>
           <Reveal>
             <div className="lp-cta">
               <div className="lp-blob" style={{ width: 420, height: 420, left: '-6%', top: '-30%' }} />
