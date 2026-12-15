@@ -40,7 +40,7 @@
 @media(min-width:900px){.lp-links{display:flex}.lp-burger{display:none}.lp-hide-sm{display:inline-flex}.lp-drawer{display:none}}
 
 /* ---------- estrutura de seção ---------- */
-.lp-sec{position:relative;padding:96px 20px}
+.lp-sec{position:relative;padding:96px 20px 150px}
 .lp-wrap{max-width:1180px;margin:0 auto;position:relative}
 .lp-head{max-width:760px;margin:0 auto 56px;text-align:center}
 .lp-kick{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
@@ -208,8 +208,15 @@
 .lp-cta h2 em{font-style:italic;color:#d4eab3}
 .lp-cta p{position:relative;max-width:560px;margin:20px auto 0;font-size:17px;line-height:1.65;color:rgba(255,255,255,.82)}
 .lp-cta .row{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
-@media(max-width:640px){.lp-sec{padding:72px 16px}.lp-cta{margin:0 12px 72px;padding:60px 20px}.lp-demo{padding:16px}.lp-mod .m,.lp-flow .col,.lp-feat{padding:22px}}
+@media(max-width:640px){.lp-sec{padding:72px 16px 110px}.lp-cta{margin:0 12px 72px;padding:60px 20px}.lp-demo{padding:16px}.lp-mod .m,.lp-flow .col,.lp-feat{padding:22px}}
 @media(prefers-reduced-motion:reduce){.lp *{animation:none!important;transition:none!important}.lp-qs div{opacity:1;transform:none}.lp-bars i{transform:none}}
 
 /* o rodapé compartilhado usa o tema do app: alinha o selo da marca à paleta da landing */
 .lp footer .bg-primary{background-color:var(--route)}
+
+/* ---------- grupo de alunos que desce a página ---------- */
+.lp-crew{position:absolute;left:0;right:0;bottom:100%;height:0;z-index:4;pointer-events:none}
+.lp-crew .pp{position:absolute;bottom:-2px;transform-origin:50% 100%;margin-left:-35px}
+.lp-crew .pp img{display:block;height:100%;width:auto;animation:lp-sway 3.2s ease-in-out infinite;transform-origin:50% 100%;filter:drop-shadow(0 6px 8px rgba(30,40,35,.12))}
+@keyframes lp-sway{50%{margin-bottom:2px;rotate:.8deg}}
+@media(max-width:640px){.lp-crew .pp{margin-left:-24px;zoom:.72}.lp-crew .pp:nth-child(n+5){display:none}}
