@@ -214,8 +214,3 @@
 /* o rodapé compartilhado usa o tema do app: alinha o selo da marca à paleta da landing */
 .lp footer .bg-primary{background-color:var(--route)}
 
-/* ---------- turma que acompanha a rolagem ---------- */
-.lp-follow{position:fixed;left:0;right:0;bottom:0;height:250px;z-index:3;pointer-events:none;overflow:hidden;opacity:0}
-.lp-follow .pw{position:absolute;left:0}
-.lp-follow .pe{width:100%;height:100%;will-change:transform;transform-origin:50% 88%}
-.lp-follow img{display:block;width:100%;height:100%}

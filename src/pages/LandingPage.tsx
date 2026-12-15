@@ -6,7 +6,6 @@ import {
   Users, Share2, Trophy, BookOpen, Repeat, Target, MessageCircleQuestion, Gauge, Layers,
 } from 'lucide-react';
 import { TblCrowdHero } from '@/components/ui/tbl-crowd-hero';
-import { FollowCrowd } from '@/components/landing/FollowCrowd';
 import { IratDemo, TratDemo, AppDemo } from '@/components/landing/PhaseDemo';
 import AuthDialog from '@/components/AuthDialog';
 import AccessibilityMenu from '@/components/AccessibilityMenu';
@@ -41,6 +40,9 @@ function Head({ kick, children, sub }: { kick: string; children: ReactNode; sub?
 }
 
 /* ---------------- dados ---------------- */
+
+/* quantos alunos do hero seguem a rolagem em cada dobra; na última sobram 2 */
+const FOLLOW_PLAN: [string, number][] = [['metodo', 14], ['fases', 11], ['recursos', 8], ['como-usar', 6], ['duvidas', 4], ['cta', 2]];
 
 const MODULES = [
   {
@@ -176,7 +178,6 @@ export default function LandingPage() {
 
   return (
     <div className="lp">
-      <FollowCrowd />
       {/* ---------- nav ---------- */}
       <header className="lp-nav">
         <div className="in">
@@ -210,7 +211,7 @@ export default function LandingPage() {
 
       <main id="main-content">
         {/* ---------- hero ---------- */}
-        <TblCrowdHero onStart={() => openAuth('signup')} onStudent={() => navigate('/join')} onHow={() => go('metodo')} />
+        <TblCrowdHero followPlan={FOLLOW_PLAN} onStart={() => openAuth('signup')} onStudent={() => navigate('/join')} onHow={() => go('metodo')} />
 
         {/* ---------- método ---------- */}
         <section id="metodo" className="lp-sec lp-soft">
@@ -376,7 +377,7 @@ export default function LandingPage() {
         </section>
 
         {/* ---------- cta ---------- */}
-        <section style={{ paddingTop: 96 }}>
+        <section id="cta" style={{ paddingTop: 96 }}>
           <Reveal>
             <div className="lp-cta">
               <div className="lp-blob" style={{ width: 420, height: 420, left: '-6%', top: '-30%' }} />

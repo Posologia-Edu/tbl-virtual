@@ -24,7 +24,7 @@ const DEFAULT_DATA: Reach[] = [
 const CSS = `
 .tblh{--base:#f5f9f4;--c1:#b5d98c;--c2:#8cc5a6;--c3:#c6e4f1;--c4:#eef5e2;--ac:46,125,91;--route2:#256b4c;--tint:#e6f1eb;--rline:#cfe4d8;--route:rgb(var(--ac));--panel:#fff;--ink:#37352f;--ink2:#504e49;--muted:#6b6a65}
 .tblh,.tblh *{box-sizing:border-box}
-.tblh{position:relative;width:100%;min-height:100vh;overflow:hidden;background:var(--base);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-top:112px}
+.tblh{position:relative;width:100%;min-height:100vh;overflow-x:clip;z-index:4;background:var(--base);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-top:112px}
 .tblh .bg{position:absolute;inset:0;overflow:hidden;background:var(--base)}
 .tblh .bg i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.18;will-change:transform}
 .tblh .b1{left:-14%;top:48%;width:58%;height:84%;background:var(--c1);animation:tblh-d1 24s ease-in-out infinite alternate}
@@ -98,9 +98,11 @@ export interface TblCrowdHeroProps {
   onStart?: () => void;
   onStudent?: () => void;
   onHow?: () => void;
+  /* [id da seção, quantos seguem] — a turma desce a página e vai ficando para trás */
+  followPlan?: [string, number][];
 }
 
-export function TblCrowdHero({ data = DEFAULT_DATA, className = "", onStart, onStudent, onHow }: TblCrowdHeroProps) {
+export function TblCrowdHero({ data = DEFAULT_DATA, className = "", onStart, onStudent, onHow, followPlan }: TblCrowdHeroProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -132,18 +134,18 @@ export function TblCrowdHero({ data = DEFAULT_DATA, className = "", onStart, onS
     crowd.innerHTML = "";
     const fade = (p: any) => `blur(${Math.max(0, (74 - p.t) * 0.045).toFixed(2)}px) contrast(${(0.36 + 0.3 * p.depth).toFixed(2)}) brightness(${(1 / (0.68 + 0.15 * p.depth)).toFixed(2)})`;
     function place(p: any, anywhere: boolean) {
-      p.t = 31 + rnd() * 54; p.depth = (p.t - 31) / 54; p.w = (146 + (p.t - 31.8) * 2.62) * SC; p.h = p.w * 1.35;
+      p.t = p.follower ? 45 + rnd() * 27 : 31 + rnd() * 54; p.depth = (p.t - 31) / 54; p.w = (146 + (p.t - 31.8) * 2.62) * SC; p.h = p.w * 1.35;
       p.dir = rnd() < 0.5 ? 1 : -1; p.speed = 108 / (12 + rnd() * 26); p.x = anywhere ? -4 + rnd() * 108 : p.dir > 0 ? -10 : 110;
       p.v = 1; p.state = "walk"; p.reached = false; p.ph = rnd() * 6.283; p.f = 1.5 + p.speed * 0.22; p.bob = 0; p.px = (p.x / 100) * W;
       p.el.className = "pw"; p.el.style.cssText = `top:${p.t.toFixed(2)}%;width:${p.w.toFixed(1)}px;height:${p.h.toFixed(1)}px;z-index:${p.t | 0}`;
       p.img.src = PEEPS[(rnd() * PEEPS.length) | 0]; p.img.style.filter = fade(p); p.img.style.transform = `scaleX(${p.dir})`;
     }
-    const COUNT = W < 640 ? 26 : 42;
+    const COUNT = W < 640 ? 26 : 42, FOLLOW = W < 640 ? 8 : 16;
     for (let i = 0; i < COUNT; i++) {
       const el = document.createElement("div");
       el.innerHTML = '<div class="pe"><div class="hp"><img alt="" draggable="false" decoding="async"><i class="ok"><svg viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></div></div>';
       crowd.appendChild(el);
-      const p = { el, pe: el.firstChild as HTMLElement, hp: el.firstChild!.firstChild as HTMLElement, img: el.querySelector("img")! };
+      const p: any = { el, pe: el.firstChild as HTMLElement, hp: el.firstChild!.firstChild as HTMLElement, img: el.querySelector("img")!, follower: !frozen && !!followPlan?.length && i < FOLLOW, off: 0, rel: Infinity, leaving: false, gone: false };
       place(p, true); P.push(p);
     }
     const head = (p: any) => [p.px, TOP + (BH * p.t) / 100 - p.h / 2 + p.h * 0.3 + p.bob];
@@ -172,7 +174,7 @@ export function TblCrowdHero({ data = DEFAULT_DATA, className = "", onStart, onS
     function pick() {
       const act = S.filter((s) => s.p).map((s) => s.p.px), cx = W / 2, gap = W < 640 ? 150 : 400, minC = W < 640 ? 70 : 120; const lo = W < 640 ? 0.3 : 0.13; /* em telas estreitas o balão precisa caber inteiro */
       const ok = (p: any) => {
-        if (p.state !== "walk" || p.reached || p.t < 47) return false;
+        if (p.follower || p.state !== "walk" || p.reached || p.t < 47) return false;
         const f = p.px + ((p.dir * p.speed) / 100) * W * 2.4;
         return p.px > W * lo && p.px < W * (1 - lo) && f > W * (lo - 0.03) && f < W * (1.03 - lo) && Math.abs(p.px - cx) > minC && act.every((a) => Math.abs(a - p.px) > gap);
       };
@@ -227,16 +229,37 @@ export function TblCrowdHero({ data = DEFAULT_DATA, className = "", onStart, onS
       }
     }
 
+    /* quem segue a rolagem fica preso à janela; ao chegar numa dobra com menos gente, os últimos saem andando */
+    const measure = () => {
+      const probe = innerHeight * 0.55, plan = (followPlan || []).map(([id, n]) => [document.getElementById(id), n] as [HTMLElement | null, number]).filter((x) => x[0]);
+      P.forEach((p, i) => {
+        p.rel = Infinity;
+        if (!p.follower) return;
+        for (const [el, n] of plan) { const t = el!.getBoundingClientRect().top + scrollY - probe; if (i >= Math.min(n, FOLLOW) && t < p.rel) p.rel = t; }
+      });
+    };
+    measure(); const ro2 = new ResizeObserver(measure); ro2.observe(document.body);
+    const follow = (p: any) => {
+      const sy = scrollY;
+      if (sy >= p.rel) { p.leaving = true; } else if (p.leaving || p.gone) { p.leaving = false; if (p.gone) { place(p, false); p.gone = false; } }
+      p.off = Math.max(0, Math.min(sy, p.rel));
+    };
+    const anyAttached = () => { const sy = scrollY; return P.some((p) => p.follower && sy < p.rel) || P.some((p) => p.follower && p.leaving && !p.gone); };
+
     let mx = 0, tmx = 0;
     const onMove = (e: PointerEvent) => { tmx = (e.clientX - root.getBoundingClientRect().left) / W - 0.5; };
     addEventListener("pointermove", onMove);
     function tick(now: number, dt: number, draw: boolean) {
       mx += (tmx - mx) * Math.min(1, dt * 4);
       for (const p of P) {
+        if (p.follower) follow(p);
+        if (!draw && !p.follower) continue;
+        if (p.gone) { p.el.style.visibility = "hidden"; continue; }
+        p.el.style.visibility = "visible";
         const tv = p.state === "walk" ? 1 : p.state === "locked" ? 0.45 : 0; p.v += (tv - p.v) * Math.min(1, dt * 5);
-        p.x += p.dir * p.speed * p.v * dt; if ((p.x > 111 || p.x < -11) && p.state === "walk") place(p, false);
+        p.x += p.dir * p.speed * p.v * (p.leaving ? 3.5 : 1) * dt; if ((p.x > 111 || p.x < -11) && p.state === "walk") { if (p.leaving) { p.gone = true; continue; } place(p, false); }
         const s = Math.sin(now * Math.PI * p.f + p.ph); p.bob = -Math.abs(s) * (1.5 + 2.5 * p.depth) * p.v; p.px = (p.x / 100) * W - mx * p.depth * W * 0.02;
-        if (draw) p.pe.style.transform = `translate3d(${(p.px - p.w / 2).toFixed(1)}px,${(-p.h / 2 + p.bob).toFixed(1)}px,0) rotate(${(s * 0.7 * p.v).toFixed(2)}deg)`;
+        p.pe.style.transform = `translate3d(${(p.px - p.w / 2).toFixed(1)}px,${(-p.h / 2 + p.bob + p.off).toFixed(1)}px,0) rotate(${(s * 0.7 * p.v).toFixed(2)}deg)`;
       }
       if (now >= nextAt) start(now);
       if (draw) g.clearRect(0, 0, W, H);
@@ -272,17 +295,17 @@ export function TblCrowdHero({ data = DEFAULT_DATA, className = "", onStart, onS
       let last = performance.now(), now = 0;
       const loop = (ms: number) => {
         const dt = Math.min(0.25, Math.max(0, (ms - last) / 1000)); last = ms;
-        if (vis) { now += dt; tick(now, dt, true); }
+        if (vis || anyAttached()) { now += dt; tick(now, dt, vis); }
         raf = requestAnimationFrame(loop);
       };
       loop(last);
     }
 
     return () => {
-      cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); removeEventListener("pointermove", onMove);
+      cancelAnimationFrame(raf); ro.disconnect(); ro2.disconnect(); io.disconnect(); removeEventListener("pointermove", onMove);
       S.forEach((s) => s.tip.remove()); crowd.innerHTML = "";
     };
-  }, [data]);
+  }, [data, followPlan]);
 
   return (
     <div ref={ref} className={`tblh ${className}`}>
